@@ -1,0 +1,25 @@
+From 92ca1fa297fe7cfabfc73adf0afbe7896bd666fa Mon Sep 17 00:00:00 2001
+From: Louis Abel <label@rockylinux.org>
+Date: Tue, 9 Jan 2024 14:42:32 -0700
+Subject: [PATCH] Ensure cloud-user is applied to Rocky Linux
+
+---
+ config/cloud.cfg.tmpl | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/config/cloud.cfg.tmpl b/config/cloud.cfg.tmpl
+index de0bf7b..f373eeb 100644
+--- a/config/cloud.cfg.tmpl
++++ b/config/cloud.cfg.tmpl
+@@ -23,7 +23,7 @@
+                   "freebsd": "/bin/tcsh", "netbsd": "/bin/sh",
+                   "openbsd": "/bin/ksh"}) %}
+ {% set usernames = ({"amazon": "ec2-user", "centos": "cloud-user",
+-                     "openmandriva": "omv", "rhel": "cloud-user",
++                     "openmandriva": "omv", "rhel": "cloud-user", "rocky": "cloud-user",
+                      "unknown": "ubuntu"}) %}
+ {% if is_bsd %}
+ syslog_fix_perms: root:wheel
+-- 
+2.43.0
+
