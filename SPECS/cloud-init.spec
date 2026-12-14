@@ -1,6 +1,6 @@
 Name:                 cloud-init
 Version:              22.1
-Release:              12%{?dist}.0.2
+Release:              12.1%{?dist}.0.2
 Summary:              Cloud instance init scripts
 License:              ASL 2.0 or GPLv3
 URL:                  http://launchpad.net/cloud-init
@@ -59,6 +59,8 @@ Patch23:              future-backport.patch
 # Source-git patches
 
 Patch100:             CVE-2024-6174.patch
+# CVE-2026-122155 - adapted from https://github.com/canonical/cloud-init/commit/0113d8c1bd4fa9cf1aaafc85ece37ba89ea63ce1.patch
+Patch101: cloud-init-22.1-CVE-2026-122155.patch
 
 BuildArch:            noarch
 
@@ -267,6 +269,9 @@ fi
 %config(noreplace) %{_sysconfdir}/rsyslog.d/21-cloudinit.conf
 
 %changelog
+* Sat Dec 12 2026 pmp <packager@ciq.com> - 22.1-12.1.0.2
+- Fix CVE-2026-122155
+
 * Wed Jul 09 2025 Trinity Quirk <tquirk@ciq.com> - 22.1-12.0.2
 - Fix up hardcoded Release to use dist tag
 
